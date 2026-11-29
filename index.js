@@ -3,7 +3,8 @@ const cors = require("cors");
 require("dotenv").config();
 
 // Memanggil koneksi database dari folder config
-const pool = require("./src/config/db");
+const db = require("./src/config/db");
+const pool = db.pool;
 
 const ideRoutes = require("./src/routes/ideRoutes");
 const authRoutes = require("./src/routes/authRoutes");
