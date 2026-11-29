@@ -7,7 +7,7 @@ ENV_FILE=/home/ubuntu/qm-backend.env
 # simpan image yang sedang jalan, untuk rollback
 PREV=$(docker inspect --format '{{.Config.Image}}' qm-backend 2>/dev/null || true)
 
-/snap/bin/aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin "$REGISTRY"
+aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin "$REGISTRY"
 docker pull "$IMAGE"
 
 # migrasi dulu, kalau gagal deploy dibatalkan dan container lama tetap jalan
