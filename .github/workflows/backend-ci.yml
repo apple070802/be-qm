@@ -62,8 +62,8 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ${{ steps.login-ecr.outputs.registry }}/qm-backend:latest
-            ${{ steps.login-ecr.outputs.registry }}/qm-backend:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/be-qm-apple:latest
+            ${{ steps.login-ecr.outputs.registry }}/be-qm-apple:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -91,8 +91,10 @@ jobs:
         env:
           AWS_REGION: ap-southeast-2
           ECR_REPOSITORY: be-qm-apple
+          INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
+          REGISTRY: 916207038350.dkr.ecr.ap-southeast-2.amazonaws.com
         run: |
-          IMAGE="$REGISTRY/qm-backend:${{ github.sha }}"
+          IMAGE="$REGISTRY/$ECR_REPOSITORY:${{ github.sha }}"
           SCRIPT=$(base64 -w0 scripts/deploy.sh)
           cat > params.json <<EOF
           {"commands":[
