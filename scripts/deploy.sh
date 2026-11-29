@@ -14,7 +14,7 @@ docker pull "$IMAGE"
 docker run --rm --network qm-net --env-file "$ENV_FILE" "$IMAGE" npx prisma migrate deploy
 
 docker rm -f qm-backend || true
-docker run -d --name qm-backend --network qm-net --restart unless-stopped -p 80:3000 --env-file "$ENV_FILE" "$IMAGE"
+docker run -d --name qm-backend --network qm-net --restart unless-stopped -p 80:5000 --env-file "$ENV_FILE" "$IMAGE"
 
 for i in $(seq 1 15); do
   if curl -fs http://localhost/api/health > /dev/null; then
@@ -29,6 +29,6 @@ echo "Health check GAGAL, rollback ke: ${PREV:-tidak ada}"
 docker logs --tail 30 qm-backend || true
 docker rm -f qm-backend || true
 if [ -n "$PREV" ]; then
-  docker run -d --name qm-backend --network qm-net --restart unless-stopped -p 80:3000 --env-file "$ENV_FILE" "$PREV"
+  docker run -d --name qm-backend --network qm-net --restart unless-stopped -p 80:5000 --env-file "$ENV_FILE" "$PREV"
 fi
 exit 1
