@@ -89,8 +89,6 @@ jobs:
 
       - name: Deploy via SSM
         env:
-          INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
-          REGISTRY: ${{ secrets.ECR_REGISTRY }}
           AWS_REGION: ap-southeast-2
           ECR_REPOSITORY: be-qm-apple
         run: |
