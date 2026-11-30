@@ -92,7 +92,7 @@ jobs:
           AWS_REGION: ${{ secrets.AWS_REGION }}
           ECR_REPOSITORY: be-qm-apple
           INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
-          REGISTRY: ${{ secrets.ECR_REGISTY }}
+          REGISTRY: ${{ secrets.ECR_REGISTRY }}
         run: |
           IMAGE="$REGISTRY/$ECR_REPOSITORY:${{ github.sha }}"
           SCRIPT=$(base64 -w0 scripts/deploy.sh)
