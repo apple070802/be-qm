@@ -90,10 +90,10 @@ jobs:
 
       - name: Deploy via SSM
         env:
-          AWS_REGION: ap-southeast-2
+          AWS_REGION: ${{ secrets.AWS_REGION }}
           ECR_REPOSITORY: be-qm-apple
           INSTANCE_ID: ${{ secrets.EC2_INSTANCE_ID }}
-          REGISTRY: 916207038350.dkr.ecr.ap-southeast-2.amazonaws.com
+          REGISTRY: ${{ secrets.ECR_REGISTRY }}
         run: |
           IMAGE="$REGISTRY/$ECR_REPOSITORY:${{ github.sha }}"
           SCRIPT=$(base64 -w0 scripts/deploy.sh)
